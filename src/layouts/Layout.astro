@@ -1,0 +1,36 @@
+---
+import "@/styles/global.css";
+import SeoHead from "@/components/head/SeoHead.astro";
+import FontPreload from "@/components/head/FontPreload.astro";
+
+interface Props {
+  title: string;
+  desc?: string;
+  noIndex?: boolean;
+  bodyClass?: string;
+}
+
+const { title, desc, noIndex = false, bodyClass = "" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <SeoHead title={title} desc={desc} noIndex={noIndex} />
+    <FontPreload weights={[400, 500, 700]} />
+    <slot name="head" />
+    <script src="/js/theme-init.js" is:inline></script>
+  </head>
+  <body
+    class:list={[
+      "min-h-screen bg-canvas text-ink font-mono antialiased",
+      bodyClass,
+    ]}
+  >
+    <slot name="header" />
+    <main>
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

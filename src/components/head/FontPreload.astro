@@ -1,0 +1,25 @@
+---
+type FontWeight = 400 | 500 | 700;
+
+interface Props {
+  weights?: FontWeight[];
+}
+
+const { weights = [400, 500, 700] } = Astro.props;
+
+const fontFiles: Record<FontWeight, string> = {
+  400: "/fonts/JetBrainsMono-Regular.ttf",
+  500: "/fonts/JetBrainsMono-Medium.ttf",
+  700: "/fonts/JetBrainsMono-Bold.ttf",
+};
+---
+
+{weights.map((weight: FontWeight) => (
+  <link
+    rel="preload"
+    href={fontFiles[weight]}
+    as="font"
+    type="font/ttf"
+    crossorigin
+  />
+))}
