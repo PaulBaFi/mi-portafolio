@@ -17,20 +17,32 @@ const { title, desc, noIndex = false, bodyClass = "" } = Astro.props;
 <html lang="es">
   <head>
     <SeoHead title={title} desc={desc} noIndex={noIndex} />
+
     <FontPreload weights={[400, 500, 700]} />
-    <slot name="head" />
+
     <script src="/js/theme-init.js" is:inline></script>
+
+    <slot name="head" />
   </head>
+
   <body
     class:list={[
-      "min-h-screen bg-canvas text-ink font-mono antialiased",
+      "relative isolate flex min-h-dvh flex-col",
+      "bg-canvas font-mono text-ink antialiased",
       bodyClass,
     ]}
   >
+    <div
+      aria-hidden="true"
+      class="bg-dotted-fade pointer-events-none fixed inset-0 -z-10"
+    ></div>
+
     <slot name="header" />
-    <main>
+
+    <main class="relative flex-1">
       <slot />
     </main>
+
     <slot name="footer" />
   </body>
 </html>

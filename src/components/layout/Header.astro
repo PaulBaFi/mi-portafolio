@@ -1,0 +1,9 @@
+---
+import Hero from "../sections/Hero.astro";
+import Navbar from "../sections/Navbar.astro";
+
+const { email, whatsapp } = Astro.props;
+---
+
+<Navbar />
+<Hero email={email} whatsapp={whatsapp} />

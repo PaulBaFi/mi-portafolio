@@ -1,0 +1,83 @@
+---
+import Container from "../ui/Container.astro";
+import {
+  CodeXml,
+  Paintbrush,
+  Database,
+  Workflow,
+  ChartNoAxesCombined,
+  GraduationCap,
+} from "@lucide/astro";
+
+const specialties = [
+  {
+    icon: CodeXml,
+    title: "Desarrollo web",
+    description:
+      "Desarrollo de aplicaciones y sitios web modernos, funcionales, optimizados y adaptables a diferentes dispositivos.",
+  },
+  {
+    icon: Paintbrush,
+    title: "Diseño UI/UX",
+    description:
+      "Diseño de interfaces intuitivas, accesibles y visualmente atractivas, centradas en la experiencia del usuario.",
+  },
+  {
+    icon: Database,
+    title: "Bases de datos",
+    description:
+      "Modelado, administración e integración de bases de datos para garantizar la integridad y disponibilidad de la información.",
+  },
+  {
+    icon: Workflow,
+    title: "Sistemas empresariales",
+    description:
+      "Digitalización y optimización de procesos operativos mediante soluciones tecnológicas adaptadas a cada negocio.",
+  },
+  {
+    icon: ChartNoAxesCombined,
+    title: "Análisis de datos",
+    description:
+      "Procesamiento, análisis y visualización de datos para identificar patrones, generar indicadores y facilitar la toma de decisiones.",
+  },
+];
+---
+
+<Container
+  as="section"
+  id="especialidades"
+  aria-labelledby="about-title"
+  spacing
+  class="scroll-mt-24"
+>
+  <div class="mt-14" aria-labelledby="specialties-title">
+    <header class="w-full max-w-reading">
+      <h2
+        id="about-title"
+        class="ui-heading mt-4 inline-flex items-center gap-4"
+      >
+        <GraduationCap size={30} stroke-width={3} aria-hidden="true" />
+        Especialidades.
+      </h2>
+    </header>
+
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {specialties.map(({ icon: Icon, title, description }) => (
+        <article class="group rounded-xl border border-line p-5 backdrop-blur-xs transition-colors hover:border-ink/30">
+          <div
+            class="inline-flex size-10 items-center justify-center
+                 rounded-lg border border-line bg-ink/3"
+          >
+            <Icon size={20} stroke-width={1.5} aria-hidden="true" />
+          </div>
+
+          <h4 class="mt-4 text-sm font-semibold text-ink">{title}</h4>
+
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+            {description}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</Container>

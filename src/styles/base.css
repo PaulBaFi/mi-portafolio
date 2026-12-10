@@ -1,0 +1,47 @@
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    :root.dark {
+        color-scheme: dark;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+    }
+
+    html,
+    body {
+        @apply bg-canvas font-mono text-ink antialiased;
+    }
+
+    body {
+        @apply min-h-dvh;
+    }
+
+    ::selection {
+        background-color: var(--color-brand);
+        color: var(--color-canvas);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 4px;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}

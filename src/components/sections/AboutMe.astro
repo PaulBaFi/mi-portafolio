@@ -1,0 +1,59 @@
+---
+import { UserRound, RectangleHorizontalPlay } from "@lucide/astro";
+
+import Container from "@/components/ui/Container.astro";
+---
+
+<Container
+  as="section"
+  id="sobre-mi"
+  aria-labelledby="about-title"
+  spacing
+  class="scroll-mt-24"
+>
+  <header class="w-full max-w-reading">
+    <h2 id="about-title" class="ui-heading mt-4 inline-flex items-center gap-4">
+      <UserRound size={30} stroke-width={3} aria-hidden="true" />
+      Sobre mí.
+    </h2>
+  </header>
+
+  <div class="w-full">
+    <div class="mt-6 space-y-4">
+      <p class="ui-paragraph">
+        Mi nombre es Paul Barahona Figueroa, tengo 20 años y mi enfoque
+        profesional está orientado al&nbsp;
+        <strong class="ui-highlight">desarrollo Frontend y diseño UI/UX</strong>
+        , con especial interés en la creación de interfaces modernas, intuitivas
+        y centradas en la experiencia del usuario.
+      </p>
+
+      <p class="ui-paragraph">
+        <strong class="ui-highlight">
+          He implementado sistemas de gestión y sitios web para negocios locales
+        </strong>
+        , contribuyendo a la optimización de sus procesos operativos, presencia
+        digital y transformación tecnológica. Me caracterizo por ser una persona
+        proactiva, analítica y orientada a resultados, con capacidad para
+        trabajar en equipo, resolver problemas y comunicar ideas de manera
+        efectiva.
+      </p>
+
+      <p class="ui-paragraph">
+        Además, comparto contenido educativo en mi canal de YouTube,&nbsp;
+        <a
+          href="https://www.youtube.com/@isnaroo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ui-highlight underline text-rose-500! underline-offset-4 transition-opacity hover:opacity-70 inline-flex items-center gap-2"
+        >
+          <RectangleHorizontalPlay />
+          @isnaroo
+        </a>
+        , donde comparto proyectos prácticos sobre desarrollo y diseño web,
+        promoviendo las buenas prácticas, la optimización y el aprendizaje
+        continuo.
+      </p>
+    </div>
+  </div>
+</Container>

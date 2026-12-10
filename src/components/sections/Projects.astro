@@ -1,0 +1,103 @@
+---
+import Container from "@/components/ui/Container.astro";
+import ProjectCard from "@/components/projects/ProjectCard.astro";
+
+import { projects } from "@/lib/projects";
+import { CodeXml } from "@lucide/astro";
+
+const filters = [
+  {
+    id: "all",
+    label: "Todos",
+  },
+  {
+    id: "web-app",
+    label: "Sistemas web",
+  },
+  {
+    id: "website",
+    label: "Sitios web",
+  },
+  {
+    id: "website-blog",
+    label: "Web y blog",
+  },
+];
+
+const sortedProjects = [...projects].sort(
+  (a, b) => Number(b.featured) - Number(a.featured),
+);
+
+const publishedProjects = sortedProjects.filter(
+  (p) => p.status === "published",
+);
+---
+
+<Container
+  as="section"
+  id="proyectos"
+  aria-labelledby="projects-title"
+  spacing
+  class="scroll-mt-24"
+>
+  <div data-projects-section class="w-full">
+    <header class="w-full max-w-reading">
+      <h2
+        id="projects-title"
+        class="ui-heading mt-4 inline-flex gap-4 items-center"
+      >
+        <CodeXml size={30} stroke-width={3} />
+        Proyectos destacados.
+      </h2>
+    </header>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4">
+      <div
+        role="group"
+        aria-label="Filtrar proyectos por categoría"
+        class="flex flex-wrap items-center gap-2"
+      >
+        {filters.map((filter) => (
+          <button
+            type="button"
+            data-project-filter={filter.id}
+            aria-pressed={filter.id === "all" ? "true" : "false"}
+            aria-controls="projects-grid"
+            class="project-filter rounded-full border border-line backdrop-blur-xs px-4 py-2 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+          >
+            {filter.label}
+          </button>
+        ))}
+      </div>
+
+      <span
+        data-project-count
+        role="status"
+        aria-live="polite"
+        class="text-xs tabular-nums text-ink-muted"
+      >
+        {projects.length} proyectos
+      </span>
+    </div>
+
+    <div id="projects-grid" class="mt-7 grid grid-cols-1 gap-6">
+      {publishedProjects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </div>
+</Container>
+
+<style>
+  @reference "@/styles/global.css";
+
+  .project-filter[aria-pressed="true"] {
+    @apply border-ink bg-ink text-canvas;
+  }
+
+  :global([data-project-card][hidden]) {
+    display: none;
+  }
+</style>
+
+<script src="@/js/project-filters-init.js"></script>

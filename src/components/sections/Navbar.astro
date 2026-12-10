@@ -1,0 +1,172 @@
+---
+import { Menu, X, ArrowUpRight } from "@lucide/astro";
+
+import ThemeToggle from "@/components/ui/ThemeToggle.tsx";
+
+const links = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Proyectos", href: "#proyectos" },
+  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Contacto", href: "#contacto" },
+];
+---
+
+<header
+  data-navbar
+  class="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-xl"
+>
+  <div
+    class="relative z-10 mx-auto flex max-w-6xl items-center
+           justify-between gap-5 px-5 py-4 sm:justify-center"
+  >
+    <button
+      type="button"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="mobile-toggle flex min-h-11 items-center gap-2
+             text-sm font-medium text-ink sm:hidden"
+    >
+      <Menu
+        size={22}
+        stroke-width={1.5}
+        class="menu-open-icon"
+        aria-hidden="true"
+      />
+
+      <X
+        size={22}
+        stroke-width={1.5}
+        class="menu-close-icon"
+        aria-hidden="true"
+      />
+
+      <span data-menu-label>Menú</span>
+    </button>
+
+    <nav
+      aria-label="Navegación principal"
+      class="hidden items-center gap-7 text-xs text-ink-muted sm:flex"
+    >
+      {links.slice(1).map(({ label, href }) => (
+        <a href={href} class="transition-colors hover:text-ink">
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <span
+      class="ui-separator-vertical hidden sm:block"
+      aria-hidden="true"
+    ></span>
+
+    <ThemeToggle client:load />
+  </div>
+
+  <div
+    id="mobile-menu"
+    data-mobile-menu
+    class="mobile-menu bg-canvas sm:hidden"
+    inert
+    aria-hidden="true"
+  >
+    <div class="mx-auto flex min-h-full w-full max-w-lg flex-col px-7 pb-8 pt-28">
+      <nav
+        aria-label="Navegación móvil"
+        class="flex flex-1 flex-col justify-center"
+      >
+        {links.map(({ label, href }, index) => (
+          <a
+            href={href}
+            data-menu-link
+            style={`--item-index: ${index}`}
+            class="mobile-menu-link group flex items-center gap-4 border-b border-line py-6"
+          >
+            <span class="text-xs tabular-nums text-ink-muted">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <span class="flex-1 text-3xl font-semibold tracking-tight text-ink">
+              {label}.
+            </span>
+
+            <ArrowUpRight
+              size={22}
+              stroke-width={1.5}
+              aria-hidden="true"
+              class="text-ink-muted transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-12px);
+
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease,
+      visibility 300ms;
+  }
+
+  .mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Animación escalonada de los enlaces */
+  .mobile-menu-link {
+    opacity: 0;
+    transform: translateY(20px);
+
+    transition:
+      opacity 350ms ease,
+      transform 350ms ease;
+  }
+
+  .mobile-menu.is-open .mobile-menu-link {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: calc(80ms + var(--item-index) * 60ms);
+  }
+
+  /* Alternar iconos */
+  .menu-close-icon {
+    display: none;
+  }
+
+  .mobile-toggle[aria-expanded="true"] .menu-open-icon {
+    display: none;
+  }
+
+  .mobile-toggle[aria-expanded="true"] .menu-close-icon {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu,
+    .mobile-menu-link {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
+
+<script src="@/js/navbar-init.js"></script>

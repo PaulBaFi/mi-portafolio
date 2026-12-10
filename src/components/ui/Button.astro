@@ -1,0 +1,60 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger";
+
+type Size = "sm" | "md" | "lg";
+
+type CommonProps = {
+  variant?: Variant;
+  size?: Size;
+  class?: string;
+};
+
+type Props = CommonProps &
+  (
+    | (HTMLAttributes<"a"> & {
+        href: string;
+      })
+    | (HTMLAttributes<"button"> & {
+        href?: never;
+      })
+  );
+
+const {
+  variant = "primary",
+  size = "md",
+  class: className,
+  ...attributes
+} = Astro.props;
+
+const variants: Record<Variant, string> = {
+  primary: "ui-btn-primary",
+  secondary: "ui-btn-secondary",
+  outline: "ui-btn-outline",
+  ghost: "ui-btn-ghost",
+  danger: "ui-btn-danger",
+};
+
+const sizes: Record<Size, string> = {
+  sm: "ui-btn-sm",
+  md: "ui-btn-md",
+  lg: "ui-btn-lg",
+};
+
+const classes = ["ui-btn", variants[variant], sizes[size], className];
+---
+
+{attributes.href !== undefined ? (
+  <a {...attributes} class:list={classes}>
+    <slot name="icon" />
+    <slot />
+    <slot name="icon-end" />
+  </a>
+) : (
+  <button type="button" {...attributes} class:list={classes}>
+    <slot name="icon" />
+    <slot />
+    <slot name="icon-end" />
+  </button>
+)}

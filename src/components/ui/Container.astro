@@ -1,0 +1,23 @@
+---
+interface Props {
+  as?: "div" | "section" | "article" | "header" | "footer";
+  id?: string;
+  class?: string;
+  spacing?: boolean;
+  "aria-labelledby"?: string;
+}
+
+const {
+  as: Tag = "div",
+  spacing = false,
+  class: className,
+  ...attributes
+} = Astro.props;
+---
+
+<Tag
+  {...attributes}
+  class:list={["ui-container", spacing && "ui-section", className]}
+>
+  <slot />
+</Tag>

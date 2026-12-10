@@ -1,0 +1,184 @@
+---
+import { Mail } from "@lucide/astro";
+
+import Container from "@/components/ui/Container.astro";
+import Button from "@/components/ui/Button.astro";
+
+interface Props {
+  email: string;
+  whatsapp: string;
+}
+
+const { email, whatsapp } = Astro.props;
+
+const whatsappUrl = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
+---
+
+<Container
+  as="section"
+  id="inicio"
+  aria-labelledby="hero-title"
+  spacing
+  class="flex flex-col items-start justify-center"
+>
+  <div class="w-full max-w-reading">
+    <h1 id="hero-title" class="ui-display">
+      <span class="block">Hola, soy</span>
+      <span class="text-gradient block w-fit">Paul Barahona</span>
+    </h1>
+
+    <h2 class="ui-subheading mt-7">Desarrollador Web • Diseño UI/UX</h2>
+
+    <p class="ui-paragraph mt-8">
+      Bachiller en la carrera de Ingeniería de Sistemas, resido en&nbsp;
+      <strong class="ui-highlight">Pisco, Ica</strong>. Me apasiona el
+      desarrollo web y diseño de interfaces de usuario, me considero&nbsp;
+      <strong class="ui-highlight">proactivo, organizado y responsable</strong>.
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <Button variant="primary" size="lg" href={`mailto:${email}`}>
+        <Mail slot="icon" stroke-width={1.5} aria-hidden="true" />
+        Contáctame
+      </Button>
+
+      <Button
+        variant="outline"
+        size="lg"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="whatsapp-btn"
+        data-whatsapp-animation
+      >
+        <span slot="icon" class="whatsapp-icon" aria-hidden="true"></span>
+        WhatsApp
+      </Button>
+    </div>
+  </div>
+</Container>
+
+<style>
+  :global(.ui-btn.whatsapp-btn) {
+    --whatsapp-color: #25d366;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    color: light-dark(#128c45, #25d366);
+    border-color: color-mix(in srgb, var(--whatsapp-color) 35%, transparent);
+    background: color-mix(in srgb, var(--whatsapp-color) 5%, transparent);
+
+    transition:
+      background 300ms ease,
+      border-color 300ms ease,
+      box-shadow 300ms ease,
+      transform 300ms ease;
+  }
+
+  /* Hover */
+  :global(.ui-btn.whatsapp-btn:hover) {
+    border-color: var(--whatsapp-color);
+
+    background: color-mix(in srgb, var(--whatsapp-color) 12%, transparent);
+
+    box-shadow: 0 0 20px #25d36615;
+    transform: translateY(-2px);
+  }
+
+  :global(.ui-btn.whatsapp-btn:active) {
+    transform: translateY(0);
+  }
+
+  /* Reflejo de luz */
+  :global(.whatsapp-btn::before) {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+
+    background: linear-gradient(110deg, transparent, #25d36635, transparent);
+
+    transform: translateX(-150%) skewX(-20deg);
+    pointer-events: none;
+  }
+
+  /* Animación al llegar al Hero */
+  :global(.whatsapp-btn.is-visible) {
+    animation: whatsapp-glow 2s ease-in-out;
+  }
+
+  :global(.whatsapp-btn.is-visible::before) {
+    animation: whatsapp-shine 1s ease-in-out 200ms;
+  }
+
+  :global(.whatsapp-btn.is-visible .whatsapp-icon) {
+    animation: whatsapp-wiggle 600ms ease-in-out 400ms;
+  }
+
+  :global(.whatsapp-icon) {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+
+    background-color: currentColor;
+
+    mask-image: url("/icons/technologies/whatsapp.svg");
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
+  }
+
+  /* Animaciones */
+  @keyframes whatsapp-shine {
+    from {
+      transform: translateX(-150%) skewX(-20deg);
+    }
+
+    to {
+      transform: translateX(350%) skewX(-20deg);
+    }
+  }
+
+  @keyframes whatsapp-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 transparent;
+    }
+
+    50% {
+      border-color: #25d366;
+      box-shadow: 0 0 24px #25d36630;
+    }
+  }
+
+  @keyframes whatsapp-wiggle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+
+    25% {
+      transform: rotate(-12deg);
+    }
+
+    75% {
+      transform: rotate(12deg);
+    }
+  }
+
+  /* Accesibilidad */
+  @media (prefers-reduced-motion: reduce) {
+    :global(.whatsapp-btn),
+    :global(.whatsapp-btn::before),
+    :global(.whatsapp-btn .whatsapp-icon) {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script src="@/js/hero-animation-init.js"></script>

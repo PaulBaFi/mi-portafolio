@@ -1,0 +1,41 @@
+---
+import { ArrowUp } from "@lucide/astro";
+
+import Container from "@/components/ui/Container.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer id="contacto" class="border-t border-line">
+  <Container as="div" class="py-10">
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1 text-xs text-ink-muted">
+        <p>
+          © {year} - Diseñado y desarrollado por&nbsp;
+          <a
+            href="https://www.youtube.com/@isnaroo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-ink transition-opacity hover:opacity-70"
+          >
+            isnaroo
+          </a>
+          .
+        </p>
+      </div>
+
+      <a
+        href="#inicio"
+        class="group inline-flex items-center gap-2 text-xs text-ink-muted transition-colors hover:text-ink"
+      >
+        Volver arriba
+        <ArrowUp
+          size={15}
+          stroke-width={1.5}
+          aria-hidden="true"
+          class="transition-transform group-hover:-translate-y-1"
+        />
+      </a>
+    </div>
+  </Container>
+</footer>

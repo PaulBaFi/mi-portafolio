@@ -1,0 +1,112 @@
+---
+import TechnologyCard from "@/components/technologies/TechnologyCard.astro";
+
+import { technologies, technologyCategories } from "@/lib/technologies";
+import Container from "../ui/Container.astro";
+---
+
+<Container
+  as="section"
+  id="tecnologias"
+  aria-labelledby="about-title"
+  spacing
+  class="scroll-mt-24"
+>
+  <div
+    data-technologies-section
+    aria-labelledby="technologies-title"
+    class="mt-14 w-full"
+  >
+    <header>
+      <h3 id="technologies-title" class="ui-subheading">
+        Tecnologías y herramientas
+      </h3>
+
+      <p class="ui-paragraph mt-3">
+        Herramientas que utilizo para el desarrollo web, diseño UI/UX, análisis
+        de datos y gestión de proyectos.
+      </p>
+    </header>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+      <div
+        role="group"
+        aria-label="Filtrar tecnologías por categoría"
+        class="flex flex-wrap items-center gap-2"
+      >
+        {technologyCategories.map((category) => (
+          <button
+            type="button"
+            data-technology-filter={category.id}
+            aria-pressed={category.id === "all" ? "true" : "false"}
+            aria-controls="technologies-grid"
+            class="technology-filter rounded-full border border-line backdrop-blur-xs px-4 py-2 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+          >
+            {category.label}
+          </button>
+        ))}
+      </div>
+
+      <span
+        data-technology-count
+        role="status"
+        aria-live="polite"
+        class="text-xs tabular-nums text-ink-muted"
+      >
+        {technologies.length} herramientas
+      </span>
+    </div>
+
+    <div id="technologies-grid" data-honeycomb-grid class="honeycomb mt-10">
+      {technologies.map((technology) => (
+        <TechnologyCard technology={technology} />
+      ))}
+    </div>
+  </div>
+</Container>
+
+<style>
+  @reference "@/styles/global.css";
+
+  .technology-filter[aria-pressed="true"] {
+    @apply border-ink bg-ink text-canvas;
+  }
+
+  .honeycomb {
+    --hex-size: 116px;
+    --hex-gap: 6px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+  }
+
+  /* Distribución inicial sin JavaScript */
+  .honeycomb:not([data-ready]) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--hex-gap);
+  }
+
+  .honeycomb :global(.hex-row) {
+    display: flex;
+    justify-content: center;
+    gap: var(--hex-gap);
+  }
+
+  .honeycomb :global(.hex-row + .hex-row) {
+    margin-top: calc(var(--hex-size) * -0.288675 + var(--hex-gap));
+  }
+
+  @media (max-width: 640px) {
+    .honeycomb {
+      --hex-size: 92px;
+      --hex-gap: 4px;
+    }
+  }
+</style>
+
+<script src="@/js/technology-filters-init.js"></script>

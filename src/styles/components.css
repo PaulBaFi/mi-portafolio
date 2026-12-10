@@ -1,0 +1,133 @@
+@layer components {
+    .ui-container {
+        @apply mx-auto w-full max-w-content px-6 sm:px-8;
+    }
+
+    .ui-section {
+        @apply py-20 sm:py-28 lg:py-32;
+    }
+
+    .ui-display {
+        @apply text-[clamp(2.5rem,7vw,5.5rem)] leading-[1.08] font-bold tracking-[-0.06em] text-ink;
+    }
+
+    .ui-heading {
+        @apply text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl;
+    }
+
+    .ui-subheading {
+        @apply text-xl font-medium tracking-tight text-ink sm:text-2xl lg:text-3xl;
+    }
+
+    .ui-paragraph {
+        @apply text-base leading-[1.8] tracking-tight text-ink-muted sm:text-lg lg:text-xl;
+    }
+
+    .ui-highlight {
+        @apply font-bold text-brand;
+    }
+
+    .ui-caption {
+        @apply text-xs leading-relaxed text-ink-subtle;
+    }
+
+    .ui-label {
+        @apply text-xs font-medium text-ink-muted;
+    }
+
+    .ui-btn {
+        @apply inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-transparent font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none;
+    }
+
+    .ui-btn-primary {
+        @apply bg-primary text-primary-foreground hover:bg-primary-hover;
+    }
+
+    .ui-btn-secondary {
+        @apply border-line-strong bg-surface text-ink hover:bg-subtle;
+    }
+
+    .ui-btn-outline {
+        @apply border-ink bg-transparent backdrop-blur-xs text-ink hover:bg-subtle;
+    }
+
+    .ui-btn-ghost {
+        @apply bg-transparent text-ink-muted hover:bg-subtle hover:text-ink;
+    }
+
+    .ui-btn-danger {
+        @apply border-danger/20 bg-danger-soft text-danger hover:bg-danger/15;
+    }
+
+    .ui-btn-sm {
+        @apply gap-2 rounded-md px-3 py-1.5 text-xs;
+    }
+
+    .ui-btn-md {
+        @apply gap-2 rounded-lg px-4 py-2 text-xs;
+    }
+
+    .ui-btn-lg {
+        @apply gap-3 rounded-xl px-6 py-3.5 text-sm sm:text-base;
+    }
+
+    .ui-btn svg {
+        @apply size-4 shrink-0;
+    }
+
+    .ui-btn-lg svg {
+        @apply size-5 sm:size-6;
+    }
+
+    .ui-icon-button {
+        @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-ink-muted transition-colors hover:bg-subtle hover:text-ink;
+    }
+
+    .ui-card {
+        @apply rounded-xl border border-line bg-surface p-5 shadow-card;
+    }
+
+    .ui-card-interactive {
+        @apply rounded-xl border border-line bg-surface p-5 shadow-card transition-colors hover:border-line-strong;
+    }
+
+    .ui-input {
+        @apply w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-subtle transition-colors focus:border-brand;
+    }
+
+    .ui-badge {
+        @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-subtle px-2 py-0.5 text-xs font-medium text-ink-muted;
+    }
+
+    .ui-badge-success {
+        @apply border-success/20 bg-success-soft text-success;
+    }
+
+    .ui-badge-warning {
+        @apply border-warning/20 bg-warning-soft text-warning;
+    }
+
+    .ui-badge-danger {
+        @apply border-danger/20 bg-danger-soft text-danger;
+    }
+
+    .ui-separator {
+        @apply h-px w-full shrink-0 bg-line;
+    }
+
+    .ui-separator-vertical {
+        @apply h-5 w-px shrink-0 bg-line-strong;
+    }
+
+    .ui-dropdown {
+        @apply min-w-36 rounded-lg border border-line bg-surface p-1 text-ink shadow-popover;
+    }
+
+    .ui-dropdown-item {
+        @apply flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-xs text-ink-muted transition-colors hover:bg-subtle hover:text-ink;
+    }
+
+    .ui-dropdown-item[aria-pressed="true"] {
+        @apply bg-subtle text-ink;
+    }
+}

@@ -1,0 +1,50 @@
+/* ========================================
+   TEXT GRADIENT
+======================================== */
+
+@utility text-gradient {
+    background-image: radial-gradient(ellipse 65.5% 56.56% at 43.97% 57.61%,
+            var(--color-gradient-start) 0%,
+            var(--color-gradient-end) 100%);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* ========================================
+   DOT PATTERN
+======================================== */
+
+@utility bg-dot-pattern {
+    background-image: radial-gradient(var(--color-line-strong) 1px,
+            transparent 1px);
+
+    background-size: 24px 24px;
+}
+
+/* ========================================
+   RADIAL FADE
+======================================== */
+
+@utility bg-radial-fade {
+    background-image: radial-gradient(ellipse at center,
+            transparent 0%,
+            var(--color-canvas) 80%);
+}
+
+/* ========================================
+   DOTTED BACKGROUND WITH RADIAL FADE
+======================================== */
+
+@utility bg-dotted-fade {
+    background-image:
+        radial-gradient(ellipse at center,
+            transparent 0%,
+            var(--color-canvas) 80%),
+        radial-gradient(var(--color-line-strong) 1px,
+            transparent 1px);
+
+    background-size: 100% 100%, 24px 24px;
+}

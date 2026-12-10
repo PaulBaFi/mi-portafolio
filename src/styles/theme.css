@@ -1,0 +1,74 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme static {
+    --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --container-content: 72rem;
+    --container-reading: 56rem;
+
+    --color-canvas: #F4F4F1;
+    --color-subtle: #ECECE7;
+    --color-surface: #FFFFFF;
+
+    --color-ink: #141413;
+    --color-ink-muted: #52524C;
+    --color-ink-subtle: #707068;
+
+    --color-line: #DFDFD9;
+    --color-line-strong: #B8B8B0;
+
+    --color-primary: #181816;
+    --color-primary-hover: #2C2C28;
+    --color-primary-foreground: #FFFFFF;
+
+    --color-brand: #2563EB;
+    --color-brand-soft: #EFF6FF;
+
+    --color-gradient-start: #1D70E7;
+    --color-gradient-end: #16BEDC;
+
+    --color-success: #15803D;
+    --color-success-soft: #F0FDF4;
+
+    --color-warning: #B45309;
+    --color-warning-soft: #FFFBEB;
+
+    --color-danger: #B91C1C;
+    --color-danger-soft: #FEF2F2;
+
+    --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.04);
+    --shadow-popover: 0 8px 24px -4px rgba(20, 20, 19, 0.10);
+}
+
+:root.dark {
+    --color-canvas: #111110;
+    --color-subtle: #242421;
+    --color-surface: #1C1C1A;
+
+    --color-ink: #F4F4F1;
+    --color-ink-muted: #A1A19A;
+    --color-ink-subtle: #898981;
+
+    --color-line: #30302C;
+    --color-line-strong: #484843;
+
+    --color-primary: #F4F4F1;
+    --color-primary-hover: #DADAD4;
+    --color-primary-foreground: #141413;
+
+    --color-brand: #60A5FA;
+    --color-brand-soft: #17263D;
+
+    --color-success: #4ADE80;
+    --color-success-soft: #14291D;
+
+    --color-warning: #FBBF24;
+    --color-warning-soft: #302610;
+
+    --color-danger: #F87171;
+    --color-danger-soft: #351B1B;
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.20);
+    --shadow-popover: 0 8px 24px -4px rgba(0, 0, 0, 0.40);
+}
