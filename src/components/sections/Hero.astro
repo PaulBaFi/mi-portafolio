@@ -1,5 +1,5 @@
 ---
-import { Mail } from "@lucide/astro";
+import { Download, Mail } from "@lucide/astro";
 
 import Container from "@/components/ui/Container.astro";
 import Button from "@/components/ui/Button.astro";
@@ -53,6 +53,16 @@ const whatsappUrl = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
       >
         <span slot="icon" class="whatsapp-icon" aria-hidden="true"></span>
         WhatsApp
+      </Button>
+
+      <Button
+        variant="outline"
+        size="lg"
+        href="/documents/CV_PAUL_BARAHONA_FIGUEROA_SISTEMAS.pdf"
+        download="CV-Paul-Barahona.pdf"
+      >
+        <Download slot="icon" stroke-width={1.5} aria-hidden="true" />
+        Descargar CV
       </Button>
     </div>
   </div>
