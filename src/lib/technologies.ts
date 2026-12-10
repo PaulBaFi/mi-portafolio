@@ -57,7 +57,7 @@ export const technologies: Technology[] = [
     category: "development",
   },
   {
-    name: "Node.js",
+    name: "Node JS",
     icon: "nodejs",
     color: "#339933",
     category: "development",
@@ -141,7 +141,7 @@ export const technologies: Technology[] = [
     category: "analytics",
   },
   {
-    name: "Microsoft Excel",
+    name: "Excel",
     icon: "excel",
     color: "#217346",
     category: "analytics",
@@ -149,7 +149,7 @@ export const technologies: Technology[] = [
 
   // Gestión y productividad
   {
-    name: "Microsoft Word",
+    name: "Word",
     icon: "word",
     color: "#185ABD",
     category: "management",

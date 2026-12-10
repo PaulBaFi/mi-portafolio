@@ -6,11 +6,11 @@ function initializeProjectFilters() {
 
     section.dataset.initialized = "true";
 
-    const filters = section.querySelectorAl("[data-project-filter]");
+    const filters = section.querySelectorAll("[data-project-filter]");
 
-    const cards = section.querySelectorAl("[data-project-card]");
+    const cards = section.querySelectorAll("[data-project-card]");
 
-    const counter = section.querySelecto("[data-project-count]");
+    const counter = section.querySelector("[data-project-count]");
 
     filters.forEach((filter) => {
       filter.addEventListener("click", () => {

@@ -20,7 +20,7 @@ const { title, desc, noIndex = false, bodyClass = "" } = Astro.props;
 
     <FontPreload weights={[400, 500, 700]} />
 
-    <script src="/js/theme-init.js" is:inline></script>
+    <script src="@/js/theme-init.js"></script>
 
     <slot name="head" />
   </head>
