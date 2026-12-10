@@ -84,7 +84,7 @@ export const projects: Project[] = [
     industry: "Salud y medicina estética",
     category: "website-blog",
     status: "published",
-    year: 2026,
+    year: 2025,
     featured: true,
     technologies: ["Astro", "React", "Tailwind", "Vercel"],
     features: [
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     industry: "Comercio minorista",
     category: "web-app",
     status: "published",
-    year: null,
+    year: 2025,
     featured: true,
     technologies: ["Supnase", "Astro", "Vercel"],
     features: [
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     industry: "Salud y odontología",
     category: "website",
     status: "published",
-    year: 2026,
+    year: 2025,
     featured: false,
     technologies: ["Astro", "React", "Tailwind", "Vercel"],
     features: [
@@ -191,7 +191,7 @@ export const projects: Project[] = [
     industry: "Gastronomía y restaurantes",
     category: "website",
     status: "published",
-    year: 2026,
+    year: 2025,
     featured: true,
     technologies: ["Astro", "JavaScript", "Vercel"],
     features: [
