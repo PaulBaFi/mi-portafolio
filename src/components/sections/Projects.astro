@@ -1,36 +1,37 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import ProjectCard from "@/components/projects/ProjectCard.astro";
+import Button from "@/components/ui/Button.astro";
 
 import { projects } from "@/lib/projects";
-import { CodeXml } from "@lucide/astro";
+import { CodeXml, ArrowRight } from "@lucide/astro";
+
+interface Props {
+  showAll?: boolean;
+  limit?: number;
+}
+
+const { showAll = false, limit = 5 } = Astro.props;
 
 const filters = [
-  {
-    id: "all",
-    label: "Todos",
-  },
-  {
-    id: "web-app",
-    label: "Sistemas web",
-  },
-  {
-    id: "website",
-    label: "Sitios web",
-  },
-  {
-    id: "website-blog",
-    label: "Web y blog",
-  },
+  { id: "all", label: "Todos" },
+  { id: "web-app", label: "Sistemas web" },
+  { id: "website", label: "Sitios web" },
+  { id: "website-blog", label: "Web y blog" },
 ];
 
-const sortedProjects = [...projects].sort(
-  (a, b) => Number(b.featured) - Number(a.featured),
-);
+const publishedProjects = projects
+  .filter((project) => project.status === "published")
+  .sort(
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) || (b.year ?? 0) - (a.year ?? 0),
+  );
 
-const publishedProjects = sortedProjects.filter(
-  (p) => p.status === "published",
-);
+const visibleProjects = showAll
+  ? publishedProjects
+  : publishedProjects.slice(0, limit);
+
+const hasMoreProjects = publishedProjects.length > limit;
 ---
 
 <Container
@@ -38,16 +39,16 @@ const publishedProjects = sortedProjects.filter(
   id="proyectos"
   aria-labelledby="projects-title"
   spacing
-  class="scroll-mt-24"
+  class="-scroll-mt-24"
 >
   <div data-projects-section class="w-full">
     <header class="w-full max-w-reading">
       <h2
         id="projects-title"
-        class="ui-heading mt-4 inline-flex gap-4 items-center"
+        class="ui-heading mt-4 inline-flex items-center gap-4"
       >
-        <CodeXml size={30} stroke-width={3} />
-        Proyectos destacados.
+        <CodeXml size={30} stroke-width={3} aria-hidden="true" />
+        {showAll ? "Todos los proyectos." : "Proyectos destacados."}
       </h2>
     </header>
 
@@ -63,7 +64,9 @@ const publishedProjects = sortedProjects.filter(
             data-project-filter={filter.id}
             aria-pressed={filter.id === "all" ? "true" : "false"}
             aria-controls="projects-grid"
-            class="project-filter rounded-full border border-line backdrop-blur-xs px-4 py-2 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+            class="project-filter rounded-full border border-line
+                   backdrop-blur-xs px-4 py-2 text-xs font-medium
+                   text-ink-muted transition-colors hover:text-ink"
           >
             {filter.label}
           </button>
@@ -76,15 +79,35 @@ const publishedProjects = sortedProjects.filter(
         aria-live="polite"
         class="text-xs tabular-nums text-ink-muted"
       >
-        {projects.length} proyectos
+        {visibleProjects.length}
+        {visibleProjects.length === 1 ? " proyecto" : " proyectos"}
       </span>
     </div>
 
     <div id="projects-grid" class="mt-7 grid grid-cols-1 gap-6">
-      {publishedProjects.map((project) => (
+      {visibleProjects.map((project) => (
         <ProjectCard project={project} />
       ))}
     </div>
+
+    {!showAll && hasMoreProjects && (
+      <div class="mt-16 flex flex-col items-center gap-3">
+        <Button variant="outline" size="lg" href="/proyectos">
+          Ver todos los proyectos
+          <ArrowRight
+            slot="icon-end"
+            size={18}
+            stroke-width={1.5}
+            aria-hidden="true"
+          />
+        </Button>
+
+        <span class="text-xs text-ink-muted">
+          Mostrando {visibleProjects.length} de {publishedProjects.length}{" "}
+          proyectos
+        </span>
+      </div>
+    )}
   </div>
 </Container>
 
@@ -96,7 +119,7 @@ const publishedProjects = sortedProjects.filter(
   }
 
   :global([data-project-card][hidden]) {
-    display: none;
+    display: none !important;
   }
 </style>
 

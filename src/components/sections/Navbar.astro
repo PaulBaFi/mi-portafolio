@@ -4,10 +4,10 @@ import { Menu, X, ArrowUpRight } from "@lucide/astro";
 import ThemeToggle from "@/components/ui/ThemeToggle.tsx";
 
 const links = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Sobre mí", href: "#sobre-mi" },
-  { label: "Contacto", href: "#inicio" },
+  { label: "Inicio", href: "/#inicio" },
+  { label: "Proyectos", href: "/#proyectos" },
+  { label: "Sobre mí", href: "/#sobre-mi" },
+  { label: "Contacto", href: "/#inicio" },
 ];
 ---
 
@@ -15,17 +15,13 @@ const links = [
   data-navbar
   class="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-xl"
 >
-  <div
-    class="relative z-10 mx-auto flex max-w-6xl items-center
-           justify-between gap-5 px-5 py-4 sm:justify-center"
-  >
+  <div class="relative z-10 mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 py-4 sm:justify-center">
     <button
       type="button"
       data-menu-toggle
       aria-expanded="false"
       aria-controls="mobile-menu"
-      class="mobile-toggle flex min-h-11 items-center gap-2
-             text-sm font-medium text-ink sm:hidden"
+      class="mobile-toggle flex min-h-11 items-center gap-2 text-sm font-medium text-ink sm:hidden"
     >
       <Menu
         size={22}

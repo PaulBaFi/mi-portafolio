@@ -1,0 +1,31 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Container from "@/components/ui/Container.astro";
+import Navbar from "@/components/sections/Navbar.astro";
+import Projects from "@/components/sections/Projects.astro";
+import Footer from "@/components/sections/Footer.astro";
+import { ArrowLeft } from "@lucide/astro";
+
+const correo = "paulalexisbarahonafigueroa@gmail.com";
+---
+
+<Layout
+  title="Proyectos | Paul Barahona"
+  desc="Explora mi portafolio de desarrollo web, sistemas empresariales y diseño UI/UX."
+>
+  <Navbar slot="header" />
+
+  <Container as="div" id="inicio" class="pt-10">
+    <a
+      href="/#proyectos"
+      class="inline-flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-ink"
+    >
+      <ArrowLeft size={16} stroke-width={1.5} aria-hidden="true" />
+      Volver al inicio
+    </a>
+  </Container>
+
+  <Projects showAll />
+
+  <Footer slot="footer" email={correo} />
+</Layout>
