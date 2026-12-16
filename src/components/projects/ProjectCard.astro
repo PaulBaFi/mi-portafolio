@@ -76,6 +76,19 @@ const { project } = Astro.props;
         </span>
 
         <div class="flex items-center gap-4">
+          {project.links.figma && (
+            <a
+              href={project.links.figma}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Prototipo en Figma de ${project.name}`}
+              title="Ver diseño en Figma"
+              class="text-ink-muted transition-colors hover:text-ink"
+            >
+              <span class="custom-icon figma-icon mt-1" aria-hidden="true"></span>
+            </a>
+          )}
+
           {project.links.github && (
             <a
               href={project.links.github}
@@ -85,7 +98,7 @@ const { project } = Astro.props;
               title="Ver repositorio"
               class="text-ink-muted transition-colors hover:text-ink"
             >
-              <span class="github-icon mt-1" aria-hidden="true"></span>
+              <span class="custom-icon github-icon mt-1" aria-hidden="true"></span>
             </a>
           )}
 
@@ -114,15 +127,22 @@ const { project } = Astro.props;
 </article>
 
 <style>
-  .github-icon {
+  .custom-icon {
     display: inline-block;
     width: 18px;
     height: 18px;
     background-color: currentColor;
 
-    mask-image: url("/icons/technologies/github.svg");
     mask-size: contain;
     mask-position: center;
     mask-repeat: no-repeat;
+  }
+
+  .figma-icon {
+    mask-image: url("/icons/technologies/figma.svg");
+  }
+
+  .github-icon {
+    mask-image: url("/icons/technologies/github.svg");
   }
 </style>

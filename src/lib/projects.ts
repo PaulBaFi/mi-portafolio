@@ -1,4 +1,8 @@
-export type ProjectCategory = "web-app" | "website" | "website-blog";
+export type ProjectCategory =
+  | "web-app"
+  | "website"
+  | "website-blog"
+  | "landing";
 
 export type ProjectStatus =
   | "published"
@@ -28,6 +32,7 @@ export interface Project {
   links: {
     demo: string | null;
     github: string | null;
+    figma: string | null;
   };
 }
 
@@ -68,6 +73,8 @@ export const projects: Project[] = [
     links: {
       demo: "https://web-sapisco.vercel.app/",
       github: "https://github.com/PaulBaFi/web-sapisco",
+      figma:
+        "https://www.figma.com/design/yKbcqitxThXZ8j6fKbIhQL/Control-de-Incidencias-%7C-SACOS-PISCO?node-id=0-1&t=FJeXmVFOCcVyVPLN-1",
     },
   },
   {
@@ -107,6 +114,8 @@ export const projects: Project[] = [
     links: {
       demo: "https://clinicadermatologicaballesteros.vercel.app/",
       github: "https://github.com/PaulBaFi/clinicadermatologicaballesteros",
+      figma:
+        "https://www.figma.com/design/OJU1BuSpyo8JNt8kMoLWU7/Cl%C3%ADnica-Ballesteros?node-id=0-1&t=3dBAiWzrWZ4LOgiy-1",
     },
   },
   {
@@ -137,6 +146,7 @@ export const projects: Project[] = [
     links: {
       demo: "https://bodegaespinoza.vercel.app/",
       github: null,
+      figma: null,
     },
   },
   {
@@ -175,6 +185,8 @@ export const projects: Project[] = [
     links: {
       demo: "https://kongsan.vercel.app/",
       github: "https://github.com/PaulBaFi/kong-san-i",
+      figma:
+        "https://www.figma.com/design/KF7i2wR6QoPRR7vBBCCryr/Kong-San-I-Remastered?node-id=0-1&t=msVqwNdm4AFZbGuc-0",
     },
   },
   {
@@ -213,6 +225,7 @@ export const projects: Project[] = [
     links: {
       demo: "https://lavinadehuber.vercel.app/",
       github: "https://github.com/PaulBaFi/lavinadehuber",
+      figma: null,
     },
   },
   {
@@ -239,6 +252,7 @@ export const projects: Project[] = [
     links: {
       demo: null,
       github: null,
+      figma: null,
     },
   },
   {
@@ -265,6 +279,7 @@ export const projects: Project[] = [
     links: {
       demo: null,
       github: null,
+      figma: null,
     },
   },
   {
@@ -297,6 +312,7 @@ export const projects: Project[] = [
     links: {
       demo: "https://senku-education.vercel.app/",
       github: null,
+      figma: null,
     },
   },
   {
@@ -329,6 +345,47 @@ export const projects: Project[] = [
     links: {
       demo: "https://sanku-web.vercel.app/",
       github: null,
+      figma: null,
+    },
+  },
+  {
+    id: 10,
+    slug: "arena-freestyle",
+    name: "Arena Freestyle",
+    title: "Landing Page de Eventos y Ticketing",
+    subtitle: "Diseño UI/UX, sistema de diseño y contenido dinámico",
+    description:
+      "Diseño de landing page en modo oscuro para la promoción, descubrimiento y venta de entradas de conciertos, deportes extremos y eventos en vivo.",
+    longDescription:
+      "Propuesta integral de diseño UI/UX para Arena Freestyle, una plataforma de eventos y venta de entradas. El proyecto abarca la conceptualización visual en modo oscuro, la creación de un sistema de diseño escalable basado en componentes reutilizables, vistas adaptables (responsive) y la automatización de datos reales mediante el plugin Google Sheets Sync en Figma.",
+    client: "Arena Freestyle",
+    industry: "Entretenimiento y eventos",
+    category: "landing",
+    status: "published",
+    year: 2026,
+    featured: true,
+    technologies: ["Figma", "Google Sheets Sync"],
+    features: [
+      "Sistema de diseño y librería de componentes",
+      "Diseño responsivo multi-dispositivo",
+      "Carga dinámica de datos con Google Sheets Sync",
+      "Carrusel principal de eventos destacados",
+      "Buscador y filtrado por categorías y recintos",
+      "Tarjetas interactivas de cartelera y preventa",
+      "Suscripción a boletín de novedades",
+    ],
+    tags: ["Landing Page", "UI/UX Design", "Design System", "Ticketing"],
+    image: "/projects/arena-freestyle/cover.webp",
+    gallery: [
+      "/projects/arena-freestyle/desktop.webp",
+      "/projects/arena-freestyle/responsive.webp",
+      "/projects/arena-freestyle/design-system.webp",
+    ],
+    links: {
+      demo: "https://arena-freestyle.vercel.app/",
+      github: "https://github.com/PaulBaFi/arena-freestyle",
+      figma:
+        "https://www.figma.com/design/gS3AKA8jUSahT3m6RDcscF/Arena-Freestyle?node-id=0-1&t=sr7jBDpsbTsvvWC4-1",
     },
   },
 ];
@@ -346,6 +403,7 @@ export const categoryLabels: Record<ProjectCategory, string> = {
   "web-app": "Sistema web",
   website: "Sitio web",
   "website-blog": "Sitio web y blog",
+  landing: "Landing Page",
 };
 
 export const statusLabels: Record<ProjectStatus, string> = {
