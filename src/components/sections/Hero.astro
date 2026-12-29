@@ -22,21 +22,21 @@ const whatsappUrl = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
   class="flex flex-col items-start justify-center"
 >
   <div class="w-full max-w-reading">
-    <h1 id="hero-title" class="ui-display">
+    <h1 id="hero-title" class="ui-display" data-reveal>
       <span class="block">Hola, soy</span>
       <span class="text-gradient block w-fit">Paul Barahona</span>
     </h1>
 
-    <h2 class="ui-subheading mt-7">Desarrollador Web • Diseño UI/UX</h2>
+    <h2 data-reveal class="ui-subheading mt-7">Desarrollador Web • Diseño UI/UX</h2>
 
-    <p class="ui-paragraph mt-8">
+    <p data-reveal class="ui-paragraph mt-8">
       Bachiller en la carrera de Ingeniería de Sistemas, resido en&nbsp;
       <strong class="ui-highlight">Pisco, Ica</strong>. Me apasiona el
       desarrollo web y diseño de interfaces de usuario, me considero&nbsp;
       <strong class="ui-highlight">proactivo, organizado y responsable</strong>.
     </p>
 
-    <div class="mt-10 flex flex-wrap items-center gap-4">
+    <div data-reveal class="mt-10 flex flex-wrap items-center gap-4">
       <Button variant="primary" size="lg" href={`mailto:${email}`}>
         <Mail slot="icon" stroke-width={1.5} aria-hidden="true" />
         Contáctame
